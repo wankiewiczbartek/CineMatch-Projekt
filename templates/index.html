@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Katalog filmów</h1>
+<div id="movies" class="row g-3"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (async () => {
+    try {
+      const data = await apiGet("/api/movies/");
+      document.getElementById("movies").innerHTML = data.results.map(m => `
+        <div class="col-6 col-md-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">${m.title}</h5>
+              <p class="card-text text-muted">${m.year}</p>
+            </div>
+          </div>
+        </div>`).join("") || "<p>Brak filmów w katalogu.</p>";
+    } catch (e) {
+      showAlert("Nie udało się pobrać filmów: " + e.message, "danger");
+    }
+  })();
+</script>
+{% endblock %}
