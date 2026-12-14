@@ -22,6 +22,9 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "movies",
     "analytics",
+    "accounts",
+    "activity",
+    "stats",
 ]
 
 MIDDLEWARE = [

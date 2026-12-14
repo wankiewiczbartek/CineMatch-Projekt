@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Favorite, Genre, Movie, Rating, Review, WatchlistEntry
+from .models import Genre, Movie
 
 
 @admin.register(Movie)
@@ -10,4 +10,4 @@ class MovieAdmin(admin.ModelAdmin):
     list_filter = ("year", "genres")
 
 
-admin.site.register([Genre, Rating, Review, WatchlistEntry, Favorite])
+admin.site.register(Genre)
