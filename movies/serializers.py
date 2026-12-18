@@ -20,7 +20,7 @@ class MovieSerializer(serializers.ModelSerializer):
     class Meta:
         model = Movie
         fields = [
-            "id", "title", "year", "description", "poster_url",
+            "id", "title", "year", "description", "poster_url", "tmdb_id",
             "genres", "genre_ids", "avg_rating", "ratings_count",
         ]
 
