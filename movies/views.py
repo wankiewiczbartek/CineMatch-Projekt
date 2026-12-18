@@ -33,4 +33,4 @@ class MovieViewSet(viewsets.ModelViewSet):
             .order_by("title")
         )
 
-    # TODO etap 3: top-rated, popular, rating (PUT/DELETE), reviews
+    # TODO etap 3: top-rated, popular
