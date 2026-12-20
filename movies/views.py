@@ -30,6 +30,7 @@ class MovieViewSet(viewsets.ModelViewSet):
         return (
             Movie.objects.prefetch_related("genres")
             .annotate(avg_rating=Avg("ratings__score"), ratings_count=Count("ratings"))
+            .order_by("title")
         )
 
-    # TODO etap 3: top-rated, popular, rating (PUT/DELETE), reviews
+    # TODO etap 3: top-rated, popular
