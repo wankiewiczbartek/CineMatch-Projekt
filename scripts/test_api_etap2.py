@@ -119,7 +119,7 @@ def main():
         run(3, "Nieistniejący gatunek", admin, "GET", "/api/genres/999999/", 404)
         created = run(4, "Dodanie gatunku", admin, "POST", "/api/genres/", 201, {"name": "Biograficzny"})
         new_genre_id = created.get("id") if isinstance(created, dict) else None
-        run(5, "Dodanie gatunku o istniejącej nazwie", admin, "POST", "/api/genres/", 400, {"name": "Drama"})
+        run(5, "Dodanie gatunku o istniejącej nazwie", admin, "POST", "/api/genres/", 409, {"name": "Drama"})
         run(6, "Dodanie gatunku bez nazwy", admin, "POST", "/api/genres/", 400, {"name": ""})
         run(7, "Dodanie gatunku bez logowania", guest, "POST", "/api/genres/", 403,
             {"name": "Test"}, logged_in=False)
@@ -152,7 +152,7 @@ def main():
         run(18, "Dodanie filmu z niepoprawnym adresem plakatu", admin, "POST", "/api/movies/", 400,
             {**movie, "poster_url": "abc"})
         taken_tmdb_id = next(m["tmdb_id"] for m in page["results"] if m["tmdb_id"])
-        run(19, "Dodanie filmu z zajętym tmdb_id", admin, "POST", "/api/movies/", 400,
+        run(19, "Dodanie filmu z zajętym tmdb_id", admin, "POST", "/api/movies/", 409,
             {**movie, "tmdb_id": taken_tmdb_id})
         run(20, "Dodanie filmu bez logowania", guest, "POST", "/api/movies/", 403, movie, logged_in=False)
         if new_movie_id:
