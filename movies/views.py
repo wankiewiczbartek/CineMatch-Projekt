@@ -1,6 +1,6 @@
 from django.db.models import Avg, Count
 from rest_framework import permissions, viewsets
-
+from .filters import MovieFilter
 from .models import Genre, Movie
 from .serializers import GenreSerializer, MovieSerializer
 
@@ -22,7 +22,7 @@ class GenreViewSet(viewsets.ModelViewSet):
 class MovieViewSet(viewsets.ModelViewSet):
     serializer_class = MovieSerializer
     permission_classes = [IsAdminOrReadOnly]
-    filterset_fields = {"year": ["exact", "gte", "lte"], "genres": ["exact"]}
+    filterset_class = MovieFilter
     search_fields = ["title"]
     ordering_fields = ["title", "year", "avg_rating", "ratings_count"]
 
